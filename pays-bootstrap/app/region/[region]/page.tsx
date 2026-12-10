@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import CountryGrid from "@/components/CountryGrid";
+import CountrySearch from "@/components/CountrySearch";
 import { getCountriesByRegion } from "@/lib/countries";
 import { REGIONS, getRegion } from "@/lib/regions";
 
@@ -17,7 +17,7 @@ export default async function RegionPage({ params }: PageProps<"/region/[region]
   return (
     <>
       <h1 className="h2 mb-4">{region.label} ({countries.length} pays)</h1>
-      <CountryGrid countries={countries} />
+      <CountrySearch countries={countries} />
     </>
   );
 }

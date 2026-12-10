@@ -1,5 +1,5 @@
 import { getCountries } from "@/lib/countries";
-import CountryGrid from "@/components/CountryGrid";
+import CountrySearch from "@/components/CountrySearch";
 
 export default async function HomePage() {
   const countries = await getCountries();
@@ -17,7 +17,7 @@ export default async function HomePage() {
         <h2 id="countries-title" className="h4 mb-3">Tous les pays</h2>
 
         {/* 1 colonne, puis 2 à partir de sm, puis 3 à partir de lg */}
-        <CountryGrid countries ={countries}/>
+        <CountrySearch countries ={countries}/>
       </section>
     </>
   );
