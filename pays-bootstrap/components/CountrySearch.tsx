@@ -3,6 +3,8 @@ import { useState } from "react";
 import CountryGrid from "@/components/CountryGrid";
 import type { CountrySummary } from "@/lib/countries";
 
+const PAGE_SIZE = 24; // NOUVEAU : nombre de pays affichés à chaque fois
+
 interface CountrySearchProps {
   countries: CountrySummary[];
 }
@@ -14,10 +16,12 @@ function normalize(text: string): string {
 
 export default function CountrySearch({ countries }: CountrySearchProps) {
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE); // NOUVEAU
 
   const filtered = countries.filter((country) =>
     normalize(country.name).includes(normalize(query)),
   );
+  const visible = filtered.slice(0, visibleCount); // NOUVEAU : seulement les premiers
 
   return (
     <>
@@ -31,11 +35,27 @@ export default function CountrySearch({ countries }: CountrySearchProps) {
           className="form-control"
           placeholder="Rechercher un pays…"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setVisibleCount(PAGE_SIZE); // NOUVEAU : on repart du début à chaque frappe
+          }}
         />
       </div>
 
-      <CountryGrid countries={filtered} />
+      <CountryGrid countries={visible} /> {/* MODIFIÉ : visible au lieu de filtered */}
+
+      {/* NOUVEAU : le bouton, seulement s'il reste des pays à afficher */}
+      {filtered.length > visibleCount && (
+        <div className="text-center mt-4">
+          <button
+            type="button"
+            className="btn btn-outline-primary"
+            onClick={() => setVisibleCount(visibleCount + PAGE_SIZE)}
+          >
+            Afficher plus de pays ({filtered.length - visibleCount} restants)
+          </button>
+        </div>
+      )}
     </>
   );
 }
