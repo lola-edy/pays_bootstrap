@@ -1,1 +1,8 @@
-/* Styles propres au projet, chargés après Bootstrap */
+.flag-thumb {
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  padding: 0.75rem;
+  background-color: var(--bs-tertiary-bg);
+}

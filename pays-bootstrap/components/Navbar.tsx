@@ -2,11 +2,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CITIES } from "@/lib/cities";
+import { REGIONS } from "@/lib/regions";
 
 const LINKS = [
   { href: "/", label: "Accueil" },
-  ...CITIES.map((city) => ({ href: `/ville/${city.slug}`, label: city.name })),
+  ...REGIONS.map((region) => ({ href: `/region/${region.slug}`, label: region.label })),
 ];
 
 export default function Navbar() {
@@ -17,7 +17,7 @@ export default function Navbar() {
     <nav className="navbar navbar-expand-lg bg-body-tertiary border-bottom">
       <div className="container">
         <Link className="navbar-brand fw-bold" href="/">
-          Météo RWD
+          Atlas des pays 
         </Link>
 
         <button
