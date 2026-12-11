@@ -60,3 +60,115 @@ npm run dev
 ```
 
 Le site est alors disponible sur http://localhost:3000.
+
+## Architecture
+
+```
+pays-bootstrap/
+├── app/
+│   ├── layout.tsx              # Structure commune : navbar, contenu, Bootstrap
+│   ├── page.tsx                # Accueil : liste de tous les pays
+│   ├── not-found.tsx           # Page 404 personnalisée
+│   ├── globals.css             # Styles propres au projet (taille des drapeaux)
+│   ├── region/[region]/
+│   │   ├── page.tsx            # Pays d'une région
+│   │   └── loading.tsx         # Message affiché pendant le chargement
+│   └── pays/[code]/
+│       ├── page.tsx            # Détail d'un pays et ses voisins
+│       └── loading.tsx         # Message affiché pendant le chargement
+├── components/
+│   ├── Navbar.tsx              # Menu de navigation (liens vers les régions)
+│   ├── CountryCard.tsx         # Carte d'un pays : drapeau, nom, population
+│   ├── CountryGrid.tsx         # Grille responsive de cartes
+│   └── CountrySearch.tsx       # Recherche et bouton « Afficher plus »
+├── lib/
+│   ├── countries.ts            # Appels à l'API et conversion vers nos types
+│   └── regions.ts              # Liste des 5 régions
+└── docs/                       # Captures d'écran du README
+```
+
+Les appels à l'API sont tous regroupés dans `lib/countries.ts`. Les pages
+ne connaissent que nos propres types (`Country`, `CountrySummary`) et
+jamais le format brut de l'API : si l'API change, on ne modifie qu'un
+seul fichier.
+
+Les pages sont des composants serveur, ce qui permet de garder la clé
+d'API côté serveur. Seul `CountrySearch` est un composant client, car il
+a besoin d'un état (le texte tapé et le nombre de pays affichés).
+
+## API
+
+L'application utilise l'API [REST Countries v5](https://restcountries.com).
+Tous les appels passent par `lib/countries.ts` et sont faits **côté
+serveur** : la clé d'API n'est jamais envoyée au navigateur.
+
+Base : `https://api.restcountries.com/countries/v5`
+
+| Endpoint | Utilisé pour | Fonction | Page |
+| --- | --- | --- | --- |
+| `/` | Tous les pays | `getCountries` | Accueil `/` |
+| `/region/{Region}` | Pays d'une région | `getCountriesByRegion` | `/region/[region]` |
+| `/codes.alpha_3/{code}` | Détail d'un pays | `getCountry` | `/pays/[code]` |
+| `/borders/{code}` | Pays voisins | `getNeighbors` | `/pays/[code]` |
+
+Pour alléger les réponses, chaque appel limite les champs demandés avec
+le paramètre `response_fields` (par exemple seulement le nom, le code, le
+drapeau, la population et la région pour les listes). Les réponses sont
+mises en cache (`"use cache"`, durée « days ») : on évite de rappeler
+l'API à chaque visite, ce qui accélère le site et respecte la limite de
+requêtes de l'API gratuite.## Architecture
+
+```
+pays-bootstrap/
+├── app/
+│   ├── layout.tsx              # Structure commune : navbar, contenu, Bootstrap
+│   ├── page.tsx                # Accueil : liste de tous les pays
+│   ├── not-found.tsx           # Page 404 personnalisée
+│   ├── globals.css             # Styles propres au projet (taille des drapeaux)
+│   ├── region/[region]/
+│   │   ├── page.tsx            # Pays d'une région
+│   │   └── loading.tsx         # Message affiché pendant le chargement
+│   └── pays/[code]/
+│       ├── page.tsx            # Détail d'un pays et ses voisins
+│       └── loading.tsx         # Message affiché pendant le chargement
+├── components/
+│   ├── Navbar.tsx              # Menu de navigation (liens vers les régions)
+│   ├── CountryCard.tsx         # Carte d'un pays : drapeau, nom, population
+│   ├── CountryGrid.tsx         # Grille responsive de cartes
+│   └── CountrySearch.tsx       # Recherche et bouton « Afficher plus »
+├── lib/
+│   ├── countries.ts            # Appels à l'API et conversion vers nos types
+│   └── regions.ts              # Liste des 5 régions
+└── docs/                       # Captures d'écran du README
+```
+
+Les appels à l'API sont tous regroupés dans `lib/countries.ts`. Les pages
+ne connaissent que nos propres types (`Country`, `CountrySummary`) et
+jamais le format brut de l'API : si l'API change, on ne modifie qu'un
+seul fichier.
+
+Les pages sont des composants serveur, ce qui permet de garder la clé
+d'API côté serveur. Seul `CountrySearch` est un composant client, car il
+a besoin d'un état (le texte tapé et le nombre de pays affichés).
+
+## API
+
+L'application utilise l'API [REST Countries v5](https://restcountries.com).
+Tous les appels passent par `lib/countries.ts` et sont faits **côté
+serveur** : la clé d'API n'est jamais envoyée au navigateur.
+
+Base : `https://api.restcountries.com/countries/v5`
+
+| Endpoint | Utilisé pour | Fonction | Page |
+| --- | --- | --- | --- |
+| `/` | Tous les pays | `getCountries` | Accueil `/` |
+| `/region/{Region}` | Pays d'une région | `getCountriesByRegion` | `/region/[region]` |
+| `/codes.alpha_3/{code}` | Détail d'un pays | `getCountry` | `/pays/[code]` |
+| `/borders/{code}` | Pays voisins | `getNeighbors` | `/pays/[code]` |
+
+Pour alléger les réponses, chaque appel limite les champs demandés avec
+le paramètre `response_fields` (par exemple seulement le nom, le code, le
+drapeau, la population et la région pour les listes). Les réponses sont
+mises en cache (`"use cache"`, durée « days ») : on évite de rappeler
+l'API à chaque visite, ce qui accélère le site et respecte la limite de
+requêtes de l'API gratuite.
