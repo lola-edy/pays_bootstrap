@@ -157,6 +157,14 @@ Autres choix pour l'adaptabilité :
 
 ![Lighthouse mobile, page d'accueil](docs/lighthouse-mobile-accueil.png)
 
+### Lighthouse (bureau, page d'accueil)
+
+| Performance | Accessibilité | Bonnes pratiques | SEO |
+| --- | --- | --- | --- |
+| 100 | 100 | 100 | 100 |
+
+![Lighthouse mobile, page d'accueil](docs/lighthouse-bureau-accueil.png)
+
 ### EcoIndex
 
 La première version de l'accueil affichait les 250 pays d'un coup. Pour réduire le poids de la page, les pays sont maintenant affichés par paquets de 24, avec un bouton « Afficher plus ».
