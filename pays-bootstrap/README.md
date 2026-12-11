@@ -172,3 +172,77 @@ drapeau, la population et la région pour les listes). Les réponses sont
 mises en cache (`"use cache"`, durée « days ») : on évite de rappeler
 l'API à chaque visite, ce qui accélère le site et respecte la limite de
 requêtes de l'API gratuite.
+
+## Responsive
+
+L'application est conçue **mobile first** : la mise en page de base est celle
+du téléphone, puis on l'enrichit avec les breakpoints de Bootstrap.
+
+| Breakpoint | Largeur | Ce qui change | Pourquoi |
+| --- | --- | --- | --- |
+| Base | < 768 px | Grille de **2 colonnes**, page d'un pays en une seule colonne, menu replié dans un bouton « burger » | Sur un téléphone, 2 cartes tiennent côte à côte tout en gardant un drapeau lisible. Le menu replié laisse la place au contenu. |
+| `md` | ≥ 768 px | Grille de **3 colonnes**, sur la page d'un pays le drapeau passe à gauche et les informations à droite | Sur tablette, il y a assez de place pour une troisième colonne et pour afficher le drapeau à côté des chiffres. |
+| `lg` | ≥ 992 px | Grille de **4 colonnes**, menu déplié avec les liens des régions | Sur ordinateur, la barre de navigation peut afficher tous ses liens sans les replier et la largeur permet 4 cartes. |
+
+Autres choix pour l'adaptabilité :
+
+- Les drapeaux gardent leur proportion (3/2) grâce à `aspect-ratio` et
+  `object-fit: contain` : ils ne sont jamais déformés.
+- Les images sont chargées en différé (`loading="lazy"`) pour alléger
+  les pages.
+- Le contenu est dans un `container` Bootstrap, donc il ne s'étire pas
+  sur les très grands écrans.
+- Le bouton « Afficher plus » et les champs de recherche sont assez grands
+  pour être utilisés au doigt.
+
+### Tests réalisés
+
+- Largeurs testées : 320 px, 360 px, 768 px et 1280 px, sans défilement
+  horizontal.
+- Zoom à 200 % : le contenu reste lisible et utilisable.
+- Navigation au clavier (touche Tab) : les liens, la recherche, les
+  cartes et les boutons sont atteignables et le focus est visible.
+- Cas limites : recherche sans résultat, pays sans frontière (Japon),
+  pays sans drapeau, adresse inexistante (page 404).
+
+## Captures d'écran
+
+**Mobile (360 px)**
+
+![Page d'un pays sur mobile](docs/mobile-360.png)
+
+**Tablette (768 px)**
+
+![Page d'un pays sur tablette](docs/tablette-768.png)
+
+**Bureau (1280 px)**
+
+![Page d'un pays sur ordinateur](docs/bureau-1280.png)
+
+**Accueil sur ordinateur**
+
+![Accueil sur ordinateur](docs/accueil-bureau.png)
+
+## Performances
+
+### Lighthouse (mobile, page d'accueil)
+
+| Performance | Accessibilité | Bonnes pratiques | SEO |
+| --- | --- | --- | --- |
+| 100 | 100 | 100 | 100 |
+
+### EcoIndex
+
+La première version de l'accueil affichait les 250 pays d'un coup. Pour
+réduire le poids de la page, les pays sont maintenant affichés par
+paquets de 24, avec un bouton « Afficher plus ».
+
+| Page d'accueil | Avant | Après |
+| --- | --- | --- |
+| Note EcoIndex | F (15/100) | **B (78/100)** |
+| Poids | 1,567 Mo | **0,414 Mo** |
+| Éléments du DOM | 1813 | **231** |
+| Requêtes | 255 | **45** |
+
+La page d'un pays (exemple : `/pays/AFG`) obtient la note **A (86/100)**,
+pour 0,327 Mo et 24 requêtes.
