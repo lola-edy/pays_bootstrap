@@ -155,6 +155,8 @@ Autres choix pour l'adaptabilité :
 | --- | --- | --- | --- |
 | 100 | 100 | 100 | 100 |
 
+![Lighthouse mobile, page d'accueil](docs/lighthouse-mobile-accueil.png)
+
 ### EcoIndex
 
 La première version de l'accueil affichait les 250 pays d'un coup. Pour réduire le poids de la page, les pays sont maintenant affichés par paquets de 24, avec un bouton « Afficher plus ».
@@ -166,4 +168,14 @@ La première version de l'accueil affichait les 250 pays d'un coup. Pour réduir
 | Éléments du DOM | 1813 | **231** |
 | Requêtes | 255 | **45** |
 
+**Avant (10 décembre 2026)**
+
+![EcoIndex de l'accueil avant optimisation](docs/ecoindex-accueil-avant.png)
+
+**Après (11 décembre 2026)**
+
+![EcoIndex de l'accueil après optimisation](docs/ecoindex-accueil-apres.png)
+
 La page d'un pays (exemple : `/pays/AFG`) obtient la note **A (86/100)**, pour 0,327 Mo et 24 requêtes.
+
+![EcoIndex de la page d'un pays](docs/ecoindex-pays-afg.png)
